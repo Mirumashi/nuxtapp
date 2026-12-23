@@ -30,20 +30,21 @@
         <div class="flex justify-center">
             <!--Dailog เเก้ไข User-->
             <Dialog v-model:visible="updateDialog" modal header="Edit Profile" :style="{ width: '24rem' }">
-                เเก้ไข
+                <UserUpdate :userId="userId" @updateStatus="updated"/>
             </Dialog>
         </div>
 
         <div class="flex justify-center">
             <!--Dailog ลบ User-->
             <Dialog v-model:visible="deleteDialog" modal header="Edit Profile" :style="{ width: '24rem' }">
-                ลบ
+
             </Dialog>
         </div>
 </template>
 
 <script setup>
-const userInfo = ref([]);
+const userInfo = ref([])
+let userId = ref()
 let insertDialog = ref(false)
 let updateDialog = ref(false)
 let deleteDialog = ref(false)
@@ -67,5 +68,28 @@ async function inserted(data) {
     }
 }
 
+function updateData(id) {
+    userId.value = id
+    updateDialog.value = true
+}
 
+async function updated(data) {
+    if(data.status){
+        await getUser()
+        updateDialog.value = false
+    }
+}
+
+async function deleteData(id) {
+    userId.value = id
+        deleteDialog.value = true
+    
+}
+
+async function deleted(data) {
+    if(data.status){
+        await getUser
+        deleteData.value = false
+    }
+}
 </script>
